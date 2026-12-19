@@ -1,0 +1,15 @@
+---
+- name: Generate controller configuration and build the lab
+  hosts: lab
+  become: false
+  tasks:
+    - name: Render controller settings from Jinja2 template
+      ansible.builtin.template:
+        src: templates/settings.yaml.j2
+        dest: "{{ playbook_dir }}/../config/settings.generated.yaml"
+        mode: "0644"
+
+    - name: Build the network lab (namespaces, veth, IPs, routes)
+      ansible.builtin.command: "{{ playbook_dir }}/../network/setup.sh"
+      become: true
+      changed_when: true

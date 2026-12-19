@@ -1,0 +1,18 @@
+client_ns: client
+destination: 10.0.3.0/24
+links:
+  - { name: WAN1, interface: c-wan1, target: 10.0.1.2, gateway: 10.0.1.2, preferred: true }
+  - { name: WAN2, interface: c-wan2, target: 10.0.2.2, gateway: 10.0.2.2, preferred: false }
+sla:
+  max_latency_ms: 100
+  max_jitter_ms: 30
+  max_loss_pct: 2
+monitoring:
+  interval_s: 2
+  ping_count: 5
+  fail_threshold: 3
+  recover_threshold: 5
+api:
+  host: 127.0.0.1
+  port: 5000
+  token: change-me-lab-only
