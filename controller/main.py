@@ -15,10 +15,17 @@ def load_config(path="config/settings.yaml"):
 
 
 def set_route(cfg, link):
-    """Point the client route to `link`. replace = idempotent (add or update)."""
-    subprocess.run(["ip", "netns", "exec", cfg["namespace"], "ip", "route", "replace",
-                    cfg["destination"], "via", link["gateway"], "dev", link["interface"]],
-                   check=True)
+    """Point the client route to `link`. replace = idempotent (add or update).
+
+    Never crashes: if the link is down the kernel refuses the route, we only warn.
+    """
+    r = subprocess.run(["ip", "netns", "exec", cfg["namespace"], "ip", "route", "replace",
+                        cfg["destination"], "via", link["gateway"], "dev", link["interface"]],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"[WARN] Cannot set route via {link['name']}: {r.stderr.strip()}")
+        return False
+    return True
 
 
 def remove_route(cfg):
