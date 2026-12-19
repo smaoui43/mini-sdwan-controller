@@ -5,13 +5,13 @@ A lightweight SD-WAN controller prototype built on Linux network namespaces. It 
 > Educational simulation inspired by SD-WAN principles. Not a production SD-WAN solution.
 
 ## Architecture
-   WAN1 10.0.1.0/24
 
-client ==================== router ---- server
-| | 10.0.3.0/24
-+====================== WAN2 10.0.2.0/24
-WAN2
-
+```
+            WAN1 10.0.1.0/24
+  client ==================== router ---- server
+   |                             |   10.0.3.0/24
+   +====================== WAN2 10.0.2.0/24
+```
 
 | Namespace | Interface | IP | Role |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Ubuntu (tested on 26.04), root privileges, `iproute2`, Python 3, `python3-venv`.
 ## Installation
 
 ```bash
-git clone <your-repo-url> mini-sdwan-controller
+git clone https://github.com/smaoui43/mini-sdwan-controller.git
 cd mini-sdwan-controller
 python3 -m venv .venv
 source .venv/bin/activate
@@ -88,8 +88,8 @@ sudo .venv/bin/python -m api.app
 | GET | `/metrics` | no | Metrics and SLA status per link |
 | POST | `/monitor/start` | token | Start monitoring |
 | POST | `/monitor/stop` | token | Stop monitoring |
-| POST | `/wan/<1\|2>/degrade` | token | Apply a predefined degradation |
-| POST | `/wan/<1\|2>/restore` | token | Restore normal conditions |
+| POST | `/wan/1/degrade` and `/wan/2/degrade` | token | Apply a predefined degradation |
+| POST | `/wan/1/restore` and `/wan/2/restore` | token | Restore normal conditions |
 
 Protected endpoints require the `X-API-Token` header (set in `config/settings.yaml`). Change the default token before any use beyond the lab.
 
@@ -128,10 +128,13 @@ All screenshots are in [screenshots/](screenshots/).
 - Flask development server, localhost only, static token: lab use only.
 
 ## Project structure
-network/ setup.sh, cleanup.sh, wan_scenarios.sh, topology.md
-controller/ monitor.py, sla.py, path_selector.py, main.py
-api/ app.py
-config/ settings.yaml, settings.generated.yaml
-ansible/ inventory.ini, playbook.yml, group_vars/, templates/
-tests/ test_scenarios.md
-screenshots/ demo captures
+
+```
+network/      setup.sh, cleanup.sh, wan_scenarios.sh, topology.md
+controller/   monitor.py, sla.py, path_selector.py, main.py
+api/          app.py
+config/       settings.yaml, settings.generated.yaml
+ansible/      inventory.ini, playbook.yml, group_vars/, templates/
+tests/        test_scenarios.md
+screenshots/  demo captures
+```

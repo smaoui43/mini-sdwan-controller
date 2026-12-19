@@ -1,10 +1,13 @@
 # Network topology
-        WAN1 10.0.1.0/24
-client ==================== router ---- server
-| (c-wan1 .1 / r-wan1 .2) | 10.0.3.0/24
-| | (r-srv .1 / s-eth .2)
-+====================== WAN2 10.0.2.0/24
-(c-wan2 .1 / r-wan2 .2)
+
+```
+            WAN1 10.0.1.0/24
+  client ==================== router ---- server
+   |  (c-wan1 .1 / r-wan1 .2)    |   10.0.3.0/24
+   |                             |   (r-srv .1 / s-eth .2)
+   +====================== WAN2 10.0.2.0/24
+        (c-wan2 .1 / r-wan2 .2)
+```
 
 | Namespace | Interface | IP | Role |
 |---|---|---|---|
