@@ -1,0 +1,27 @@
+# Mini SD-WAN Controller settings
+namespace: client
+
+links:
+  - name: WAN1
+    interface: c-wan1
+    target: 10.0.1.2     # router address on this link
+    gateway: 10.0.1.2    # next hop used for the route
+    preferred: true
+  - name: WAN2
+    interface: c-wan2
+    target: 10.0.2.2
+    gateway: 10.0.2.2
+    preferred: false
+
+destination: 10.0.3.0/24   # network behind the router (server LAN)
+
+sla:
+  max_latency_ms: 100
+  max_jitter_ms: 30
+  max_loss_pct: 2
+
+monitoring:
+  interval_s: 2            # pause between two cycles
+  ping_count: 5            # pings per measurement
+  fail_threshold: 3        # consecutive bad cycles before failover
+  recover_threshold: 5     # consecutive good cycles before failback
