@@ -25,3 +25,8 @@ monitoring:
   ping_count: 5            # pings per measurement
   fail_threshold: 3        # consecutive bad cycles before failover
   recover_threshold: 5     # consecutive good cycles before failback
+
+api:
+  host: 127.0.0.1
+  port: 5000
+  token: change-me-lab-only
